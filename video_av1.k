@@ -1,7 +1,7 @@
 namespace video_av1;
 
 import std;
-import .internal.core;
+import .internal.video_av1_core;
 
 struct Av1TileSpec {
     width:     i64 = 1920,
@@ -37,5 +37,5 @@ fn decode_tiles(req: Av1TileSpec&) -> Av1TilePlan {
         return Av1TilePlan { ok: false, rc: 3, .. };
     }
     let sb_cols = (req.width + req.sb_size - 1) / req.sb_size;
-    return Av1TilePlan { ok: true, rc: 0, total_tiles: core::tile_total(req.tile_cols, req.tile_rows), sb_cols: sb_cols };
+    return Av1TilePlan { ok: true, rc: 0, total_tiles: video_av1_core::tile_total(req.tile_cols, req.tile_rows), sb_cols: sb_cols };
 }

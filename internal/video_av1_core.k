@@ -1,4 +1,4 @@
-namespace core;
+namespace video_av1_core;
 
 import std;
 
