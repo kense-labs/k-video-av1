@@ -18,7 +18,7 @@ struct Av1TilePlan {
     sb_cols:     i64  = 0,
 }
 
-fn av1_diagnostic(rc: i64) -> const u8[:] {
+inline fn av1_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_frame_dimensions"; }
     if rc == 2 { return "invalid_tile_grid"; }
@@ -26,7 +26,7 @@ fn av1_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn decode_tiles(req: Av1TileSpec&) -> Av1TilePlan {
+inline fn decode_tiles(req: Av1TileSpec&) -> Av1TilePlan {
     if req.width <= 0 || req.height <= 0 || req.width > 16384 || req.height > 16384 {
         return Av1TilePlan { ok: false, rc: 1, .. };
     }
